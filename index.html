@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🧮 Math Master Kids</title>
+    <title>🧮 Math Master Kids - Ultimate Edition</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
@@ -11,6 +11,8 @@
             --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
             --card-bg: #ffffff;
             --text-dark: #2d3436;
             --text-light: #636e72;
@@ -41,7 +43,6 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Floating background elements */
         .bg-float {
             position: fixed;
             font-size: 3rem;
@@ -58,7 +59,7 @@
         .container {
             background: var(--card-bg);
             width: 100%;
-            max-width: 520px;
+            max-width: 600px;
             padding: 2rem 1.5rem;
             border-radius: 30px;
             box-shadow: var(--shadow);
@@ -73,7 +74,6 @@
             box-shadow: var(--shadow-hover);
         }
 
-        /* Language Toggle */
         .lang-toggle {
             position: absolute;
             top: 15px;
@@ -91,9 +91,25 @@
             z-index: 20;
         }
         .lang-toggle:hover { transform: scale(1.05); }
-        .lang-toggle:active { transform: scale(0.98); }
 
-        /* Header */
+        .sound-toggle {
+            position: absolute;
+            top: 15px;
+            right: 130px;
+            background: var(--gradient-3);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+            transition: transform 0.2s;
+            z-index: 20;
+        }
+        .sound-toggle:hover { transform: scale(1.05); }
+
         .game-title {
             font-size: 2.5rem;
             font-weight: 800;
@@ -115,7 +131,6 @@
             margin-bottom: 25px;
         }
 
-        /* Hero Section */
         .hero-emoji {
             font-size: 5rem;
             margin: 10px 0;
@@ -127,7 +142,23 @@
             50% { transform: translateY(-20px); }
         }
 
-        /* Instructions Box */
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .mini-stat {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8eeff 100%);
+            padding: 8px 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border: 2px solid #a29bfe;
+        }
+
         .instructions {
             background: linear-gradient(135deg, #f8f9ff 0%, #e8eeff 100%);
             border: 3px dashed #a29bfe;
@@ -135,6 +166,8 @@
             padding: 20px;
             margin: 20px 0;
             text-align: left;
+            max-height: 300px;
+            overflow-y: auto;
         }
 
         .instructions h3 {
@@ -155,7 +188,7 @@
             padding: 8px 0;
             padding-left: 25px;
             position: relative;
-            font-size: 1rem;
+            font-size: 0.95rem;
             line-height: 1.4;
         }
 
@@ -166,7 +199,7 @@
             top: 8px;
         }
 
-        .instructions .rule-highlight {
+        .rule-highlight {
             background: var(--warning);
             padding: 3px 8px;
             border-radius: 6px;
@@ -174,7 +207,6 @@
             color: var(--text-dark);
         }
 
-        /* Buttons */
         .btn {
             display: block;
             width: 100%;
@@ -182,7 +214,7 @@
             margin: 12px 0;
             border: none;
             border-radius: 20px;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.25s;
@@ -222,6 +254,7 @@
             box-shadow: 0 6px 0 #4834d4;
             text-transform: none;
             letter-spacing: 0;
+            font-size: 1.1rem;
         }
         .btn-difficulty:hover {
             transform: translateY(-3px);
@@ -239,7 +272,15 @@
             transform: scale(1.03);
         }
 
-        /* Game Screen */
+        .btn-difficulty.expert {
+            background: var(--gradient-5);
+            box-shadow: 0 6px 0 #e17055;
+        }
+        .btn-difficulty.master {
+            background: var(--gradient-4);
+            box-shadow: 0 6px 0 #00b894;
+        }
+
         .game-header {
             display: flex;
             justify-content: space-between;
@@ -249,7 +290,7 @@
             border-radius: 15px;
             margin-bottom: 25px;
             font-weight: 800;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             color: var(--text-dark);
             box-shadow: 0 4px 15px rgba(253, 203, 110, 0.5);
         }
@@ -302,7 +343,39 @@
             font-style: italic;
         }
 
-        /* Results Screen */
+        .leaderboard {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe0b2 100%);
+            border: 3px solid #fdcb6e;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .leaderboard h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            font-size: 1.4rem;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .leaderboard-item:nth-child(1) { background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); }
+        .leaderboard-item:nth-child(2) { background: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%); }
+        .leaderboard-item:nth-child(3) { background: linear-gradient(135deg, #cd7f32 0%, #e89868 100%); color: white; }
+
         .rank-badge {
             font-size: 6rem;
             margin: 10px 0;
@@ -348,6 +421,7 @@
         }
         .stat-value.green { color: var(--success); }
         .stat-value.orange { color: var(--warning); }
+        .stat-value.purple { color: #6c5ce7; }
 
         .stat-label {
             font-size: 0.95rem;
@@ -356,7 +430,35 @@
             font-weight: 600;
         }
 
-        /* Animations */
+        .achievements {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            border-radius: 15px;
+        }
+
+        .achievement {
+            font-size: 2.5rem;
+            opacity: 0.3;
+            transition: all 0.3s;
+            filter: grayscale(100%);
+        }
+
+        .achievement.unlocked {
+            opacity: 1;
+            filter: grayscale(0%);
+            animation: unlockAchievement 0.5s ease-out;
+        }
+        @keyframes unlockAchievement {
+            0% { transform: scale(0) rotate(-180deg); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
         .shake { animation: shake 0.5s; border-color: var(--error) !important; }
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
@@ -373,7 +475,6 @@
             100% { background: white; }
         }
 
-        /* Confetti/WOW Effects */
         .wow-container {
             position: fixed;
             top: 0; left: 0;
@@ -391,7 +492,6 @@
             to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
         }
 
-        /* Utility */
         .hidden { display: none !important; }
         .fade-in { animation: fadeIn 0.4s ease-out; }
         @keyframes fadeIn {
@@ -399,7 +499,29 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Responsive */
+        .progress-ring {
+            width: 80px;
+            height: 80px;
+            margin: 20px auto;
+        }
+
+        .progress-ring circle {
+            fill: none;
+            stroke-width: 8;
+        }
+
+        .progress-ring .bg {
+            stroke: #e0e0e0;
+        }
+
+        .progress-ring .progress {
+            stroke: url(#gradient);
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
         @media (max-width: 480px) {
             .game-title { font-size: 2rem; }
             .hero-emoji { font-size: 4rem; }
@@ -411,34 +533,50 @@
 </head>
 <body>
 
-    <!-- Floating Background Elements -->
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#667eea" />
+                <stop offset="100%" stop-color="#764ba2" />
+            </linearGradient>
+        </defs>
+    </svg>
+
     <div class="bg-float" style="left: 10%; animation-delay: 0s;">🔢</div>
     <div class="bg-float" style="left: 30%; animation-delay: 3s;">➕</div>
     <div class="bg-float" style="left: 50%; animation-delay: 6s;">✖️</div>
     <div class="bg-float" style="left: 70%; animation-delay: 9s;">🎯</div>
     <div class="bg-float" style="left: 90%; animation-delay: 12s;">⭐</div>
 
-    <!-- WOW Effects Container -->
     <div class="wow-container" id="wow-container"></div>
 
     <div class="container">
-        <!-- Language Toggle -->
         <button class="lang-toggle" id="lang-btn" onclick="toggleLanguage()">🇬🇧 EN</button>
+        <button class="sound-toggle" id="sound-btn" onclick="toggleSound()">🔊 ON</button>
 
-        <!-- 1. INSTRUCTIONS SCREEN -->
+        <!-- INSTRUCTIONS SCREEN -->
         <div id="screen-instructions" class="fade-in">
             <h1 class="game-title" id="title-instructions">Math Master Kids</h1>
-            <div class="hero-emoji">🚀</div>
+            <div class="hero-emoji" id="hero-emoji">🚀</div>
             <p class="subtitle" id="subtitle-instructions">Learn math while having FUN!</p>
             
+            <div class="stats-bar">
+                <div class="mini-stat">🏆 <span id="total-games">0</span></div>
+                <div class="mini-stat">⭐ <span id="best-score">0</span></div>
+                <div class="mini-stat">🎯 <span id="total-correct">0</span></div>
+            </div>
+
             <div class="instructions">
                 <h3><span id="icon-rules">📋</span> <span id="rules-title">How to Play</span></h3>
                 <ul id="rules-list">
-                    <li><span id="rule-1"><strong>Easy:</strong> See numbers → Type answer in <span class="rule-highlight">WORDS</span> (e.g., "5+2" = "seven")</span></li>
-                    <li><span id="rule-2"><strong>Medium:</strong> See words → Type answer in <span class="rule-highlight">NUMBERS</span> (e.g., "five+two" = "7")</span></li>
-                    <li><span id="rule-3"><strong>Hard:</strong> See words → Type answer in <span class="rule-highlight">WORDS</span> (e.g., "five+two" = "seven")</span></li>
-                    <li><span id="rule-4">⏱️ You have <strong>60 seconds</strong> to solve as many as you can!</span></li>
-                    <li><span id="rule-5">🎁 Get streaks for bonus points!</span></li>
+                    <li><span id="rule-1"><strong>Easy:</strong> Numbers → <span class="rule-highlight">WORDS</span> (5+2 = "seven")</span></li>
+                    <li><span id="rule-2"><strong>Medium:</strong> Words → <span class="rule-highlight">NUMBERS</span> (five+two = "7")</span></li>
+                    <li><span id="rule-3"><strong>Hard:</strong> Words → <span class="rule-highlight">WORDS</span> (five+two = "seven")</span></li>
+                    <li><span id="rule-4"><strong>Expert:</strong> Mixed operations → WORDS</span></li>
+                    <li><span id="rule-5"><strong>Master:</strong> All words → WORDS (super hard!)</span></li>
+                    <li><span id="rule-6">⏱️ 60 seconds to solve!</span></li>
+                    <li><span id="rule-7"> Unlock achievements!</span></li>
+                    <li><span id="rule-8"> Sound effects enabled!</span></li>
                 </ul>
             </div>
 
@@ -447,7 +585,7 @@
             </button>
         </div>
 
-        <!-- 2. MENU SCREEN -->
+        <!-- MENU SCREEN -->
         <div id="screen-menu" class="hidden fade-in">
             <h1 class="game-title" id="title-menu">Choose Level</h1>
             <div class="hero-emoji">🎲</div>
@@ -461,18 +599,43 @@
             <button class="btn btn-difficulty" id="btn-hard" onclick="setLevel('hard')">
                 💎 <span id="level-hard">Hard</span>
             </button>
+            <button class="btn btn-difficulty expert" id="btn-expert" onclick="setLevel('expert')">
+                👑 <span id="level-expert">Expert</span>
+            </button>
+            <button class="btn btn-difficulty master" id="btn-master" onclick="setLevel('master')">
+                🏅 <span id="level-master">Master</span>
+            </button>
 
             <br>
             <button class="btn btn-primary" id="btn-start-game" onclick="startGame()">
                 <span id="start-game-text">Start Quiz! ⚡</span>
             </button>
+            
+            <button class="btn" style="background: linear-gradient(135deg, #fdcb6e 0%, #f39c12 100%); color: #2d3436; box-shadow: 0 6px 0 #d68910;" onclick="showLeaderboard()">
+                🏆 <span id="leaderboard-text">Leaderboard</span>
+            </button>
         </div>
 
-        <!-- 3. GAME SCREEN -->
+        <!-- LEADERBOARD SCREEN -->
+        <div id="screen-leaderboard" class="hidden fade-in">
+            <h1 class="game-title">🏆 Leaderboard</h1>
+            <div class="hero-emoji">👑</div>
+            
+            <div class="leaderboard" id="leaderboard-list">
+                <!-- Populated by JS -->
+            </div>
+
+            <button class="btn btn-primary" onclick="goToMenu()">
+                <span id="back-menu">Back to Menu</span>
+            </button>
+        </div>
+
+        <!-- GAME SCREEN -->
         <div id="screen-game" class="hidden fade-in">
             <div class="game-header">
                 <span>⏱️ <span id="timer">60s</span></span>
                 <span>⭐ <span id="score">0</span></span>
+                <span>🔥 <span id="streak">0</span></span>
             </div>
             
             <div class="problem-display" id="problem">5 + 5</div>
@@ -483,13 +646,22 @@
             </div>
         </div>
 
-        <!-- 4. RESULTS SCREEN -->
+        <!-- RESULTS SCREEN -->
         <div id="screen-results" class="hidden fade-in">
             <h1 class="game-title" id="title-results">Amazing Job! 🎉</h1>
             
             <span class="rank-badge" id="rank-emoji">🏆</span>
             <div class="rank-title" id="rank-name">Math Wizard</div>
             
+            <div class="achievements" id="achievements-display">
+                <span class="achievement" title="First Game">🎮</span>
+                <span class="achievement" title="10 Correct">🔟</span>
+                <span class="achievement" title="25 Correct">🎯</span>
+                <span class="achievement" title="50 Correct">🏆</span>
+                <span class="achievement" title="Streak 5">🔥</span>
+                <span class="achievement" title="Streak 10">⚡</span>
+            </div>
+
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-value green" id="final-score">0</div>
@@ -500,7 +672,7 @@
                     <div class="stat-label" id="label-accuracy">Accuracy</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value" id="final-streak">0</div>
+                    <div class="stat-value purple" id="final-streak">0</div>
                     <div class="stat-label" id="label-streak">Best Streak</div>
                 </div>
                 <div class="stat-card">
@@ -522,17 +694,23 @@
                 title: "Math Master Kids",
                 subtitle: "Learn math while having FUN!",
                 rulesTitle: "How to Play",
-                rule1: '<strong>Easy:</strong> See numbers → Type answer in <span class="rule-highlight">WORDS</span> (e.g., "5+2" = "seven")',
-                rule2: '<strong>Medium:</strong> See words → Type answer in <span class="rule-highlight">NUMBERS</span> (e.g., "five+two" = "7")',
-                rule3: '<strong>Hard:</strong> See words → Type answer in <span class="rule-highlight">WORDS</span> (e.g., "five+two" = "seven")',
-                rule4: '⏱️ You have <strong>60 seconds</strong> to solve as many as you can!',
-                rule5: '🎁 Get streaks for bonus points!',
+                rule1: '<strong>Easy:</strong> Numbers → <span class="rule-highlight">WORDS</span> (5+2 = "seven")',
+                rule2: '<strong>Medium:</strong> Words → <span class="rule-highlight">NUMBERS</span> (five+two = "7")',
+                rule3: '<strong>Hard:</strong> Words → <span class="rule-highlight">WORDS</span> (five+two = "seven")',
+                rule4: '<strong>Expert:</strong> Mixed operations → WORDS',
+                rule5: '<strong>Master:</strong> All words → WORDS (super hard!)',
+                rule6: '⏱️ 60 seconds to solve!',
+                rule7: '🏆 Unlock achievements!',
+                rule8: '🎵 Sound effects enabled!',
                 startBtn: "Let's Play! 🎮",
                 chooseLevel: "Choose Level",
                 levelEasy: "Easy",
                 levelMedium: "Medium", 
                 levelHard: "Hard",
+                levelExpert: "Expert",
+                levelMaster: "Master",
                 startGame: "Start Quiz! ⚡",
+                leaderboard: "Leaderboard",
                 inputHintWords: "Type answer in WORDS & press Enter",
                 inputHintNumbers: "Type answer in NUMBERS & press Enter",
                 correct: "Correct",
@@ -541,29 +719,37 @@
                 level: "Level",
                 resultsTitle: "Amazing Job! 🎉",
                 restart: "Play Again! 🔄",
+                backMenu: "Back to Menu",
                 ranks: {
                     novice: { name: "Math Novice", emoji: "🌱" },
                     apprentice: { name: "Math Apprentice", emoji: "📚" },
                     calculator: { name: "Human Calculator", emoji: "🧮" },
-                    wizard: { name: "Math Wizard", emoji: "🧙‍♂️" },
-                    einstein: { name: "Little Einstein", emoji: "🧠✨" }
+                    wizard: { name: "Math Wizard", emoji: "🧙♂️" },
+                    einstein: { name: "Little Einstein", emoji: "🧠✨" },
+                    legend: { name: "Math Legend", emoji: "👑" }
                 }
             },
             ru: {
                 title: "Математика для Детей",
                 subtitle: "Учи математику с удовольствием!",
                 rulesTitle: "Как играть",
-                rule1: '<strong>Лёгкий:</strong> Видишь цифры → Пиши ответ <span class="rule-highlight">СЛОВАМИ</span> (напр., "5+2" = "seven")',
-                rule2: '<strong>Средний:</strong> Видишь слова → Пиши ответ <span class="rule-highlight">ЦИФРАМИ</span> (напр., "five+two" = "7")',
-                rule3: '<strong>Сложный:</strong> Видишь слова → Пиши ответ <span class="rule-highlight">СЛОВАМИ</span> (напр., "five+two" = "seven")',
-                rule4: '⏱️ У тебя есть <strong>60 секунд</strong>, чтобы решить как можно больше!',
-                rule5: '🎁 Собирай серии правильных ответов для бонусов!',
+                rule1: '<strong>Лёгкий:</strong> Цифры → <span class="rule-highlight">СЛОВА</span> (5+2 = "seven")',
+                rule2: '<strong>Средний:</strong> Слова → <span class="rule-highlight">ЦИФРЫ</span> (five+two = "7")',
+                rule3: '<strong>Сложный:</strong> Слова → <span class="rule-highlight">СЛОВА</span> (five+two = "seven")',
+                rule4: '<strong>Эксперт:</strong> Смешанные примеры → СЛОВА',
+                rule5: '<strong>Мастер:</strong> Всё словами → СЛОВА (очень сложно!)',
+                rule6: '⏱️ 60 секунд на решение!',
+                rule7: '🏆 Разблокируй достижения!',
+                rule8: '🎵 Звуковые эффекты включены!',
                 startBtn: "Начать игру! 🎮",
                 chooseLevel: "Выбери уровень",
                 levelEasy: "Лёгкий",
                 levelMedium: "Средний",
                 levelHard: "Сложный",
+                levelExpert: "Эксперт",
+                levelMaster: "Мастер",
                 startGame: "Старт! ⚡",
+                leaderboard: "Таблица лидеров",
                 inputHintWords: "Пиши ответ СЛОВАМИ и нажми Enter",
                 inputHintNumbers: "Пиши ответ ЦИФРАМИ и нажми Enter",
                 correct: "Правильно",
@@ -572,45 +758,169 @@
                 level: "Уровень",
                 resultsTitle: "Молодец! 🎉",
                 restart: "Играть снова! 🔄",
+                backMenu: "В меню",
                 ranks: {
                     novice: { name: "Новичок", emoji: "🌱" },
                     apprentice: { name: "Ученик", emoji: "📚" },
                     calculator: { name: "Калькулятор", emoji: "🧮" },
-                    wizard: { name: "Матемаг", emoji: "🧙‍♂️" },
-                    einstein: { name: "Юный Эйнштейн", emoji: "🧠✨" }
+                    wizard: { name: "Матемаг", emoji: "🧙♂️" },
+                    einstein: { name: "Юный Эйнштейн", emoji: "🧠✨" },
+                    legend: { name: "Легенда", emoji: "👑" }
+                }
+            },
+            es: {
+                title: "Math Master Kids",
+                subtitle: "¡Aprende matemáticas divirtiéndote!",
+                rulesTitle: "Cómo Jugar",
+                rule1: '<strong>Fácil:</strong> Números → <span class="rule-highlight">PALABRAS</span> (5+2 = "seven")',
+                rule2: '<strong>Medio:</strong> Palabras → <span class="rule-highlight">NÚMEROS</span> (five+two = "7")',
+                rule3: '<strong>Difícil:</strong> Palabras → <span class="rule-highlight">PALABRAS</span> (five+two = "seven")',
+                rule4: '<strong>Experto:</strong> Operaciones mixtas → PALABRAS',
+                rule5: '<strong>Maestro:</strong> Todo palabras → PALABRAS (¡muy difícil!)',
+                rule6: '⏱️ ¡60 segundos para resolver!',
+                rule7: '🏆 ¡Desbloquea logros!',
+                rule8: '🎵 ¡Efectos de sonido activados!',
+                startBtn: "¡Jugar! 🎮",
+                chooseLevel: "Elige Nivel",
+                levelEasy: "Fácil",
+                levelMedium: "Medio",
+                levelHard: "Difícil",
+                levelExpert: "Experto",
+                levelMaster: "Maestro",
+                startGame: "¡Comenzar! ⚡",
+                leaderboard: "Clasificación",
+                inputHintWords: "Escribe la respuesta en PALABRAS y presiona Enter",
+                inputHintNumbers: "Escribe la respuesta en NÚMEROS y presiona Enter",
+                correct: "Correcto",
+                accuracy: "Precisión",
+                streak: "Mejor Racha",
+                level: "Nivel",
+                resultsTitle: "¡Increíble! 🎉",
+                restart: "¡Jugar de Nuevo! 🔄",
+                backMenu: "Volver al Menú",
+                ranks: {
+                    novice: { name: "Principiante", emoji: "🌱" },
+                    apprentice: { name: "Aprendiz", emoji: "📚" },
+                    calculator: { name: "Calculadora", emoji: "🧮" },
+                    wizard: { name: "Mago Matemático", emoji: "🧙‍♂️" },
+                    einstein: { name: "Pequeño Einstein", emoji: "🧠✨" },
+                    legend: { name: "Leyenda", emoji: "👑" }
+                }
+            },
+            fr: {
+                title: "Math Master Kids",
+                subtitle: "Apprends les maths en t'amusant!",
+                rulesTitle: "Comment Jouer",
+                rule1: '<strong>Facile:</strong> Chiffres → <span class="rule-highlight">MOTS</span> (5+2 = "seven")',
+                rule2: '<strong>Moyen:</strong> Mots → <span class="rule-highlight">CHIFFRES</span> (five+two = "7")',
+                rule3: '<strong>Difficile:</strong> Mots → <span class="rule-highlight">MOTS</span> (five+two = "seven")',
+                rule4: '<strong>Expert:</strong> Opérations mixtes → MOTS',
+                rule5: '<strong>Maître:</strong> Tout en mots → MOTS (très difficile!)',
+                rule6: '⏱️ 60 secondes pour résoudre!',
+                rule7: '🏆 Débloque des succès!',
+                rule8: '🎵 Effets sonores activés!',
+                startBtn: "Jouer! 🎮",
+                chooseLevel: "Choisis le Niveau",
+                levelEasy: "Facile",
+                levelMedium: "Moyen",
+                levelHard: "Difficile",
+                levelExpert: "Expert",
+                levelMaster: "Maître",
+                startGame: "Commencer! ⚡",
+                leaderboard: "Classement",
+                inputHintWords: "Écris la réponse en MOTS et appuie sur Entrée",
+                inputHintNumbers: "Écris la réponse en CHIFFRES et appuie sur Entrée",
+                correct: "Correct",
+                accuracy: "Précision",
+                streak: "Meilleure Série",
+                level: "Niveau",
+                resultsTitle: "Formidable! 🎉",
+                restart: "Rejouer! 🔄",
+                backMenu: "Retour au Menu",
+                ranks: {
+                    novice: { name: "Débutant", emoji: "🌱" },
+                    apprentice: { name: "Apprenti", emoji: "📚" },
+                    calculator: { name: "Calculatrice", emoji: "🧮" },
+                    wizard: { name: "Magicien des Maths", emoji: "🧙♂️" },
+                    einstein: { name: "Petit Einstein", emoji: "🧠✨" },
+                    legend: { name: "Légende", emoji: "👑" }
+                }
+            },
+            zh: {
+                title: "数学大师儿童版",
+                subtitle: "快乐学数学！",
+                rulesTitle: "如何玩",
+                rule1: '<strong>简单:</strong> 数字 → <span class="rule-highlight">单词</span> (5+2 = "seven")',
+                rule2: '<strong>中等:</strong> 单词 → <span class="rule-highlight">数字</span> (five+two = "7")',
+                rule3: '<strong>困难:</strong> 单词 → <span class="rule-highlight">单词</span> (five+two = "seven")',
+                rule4: '<strong>专家:</strong> 混合运算 → 单词',
+                rule5: '<strong>大师:</strong> 全部单词 → 单词（超级难！）',
+                rule6: '⏱️ 60秒解题时间！',
+                rule7: '🏆 解锁成就！',
+                rule8: '🎵 音效已开启！',
+                startBtn: "开始游戏！🎮",
+                chooseLevel: "选择难度",
+                levelEasy: "简单",
+                levelMedium: "中等",
+                levelHard: "困难",
+                levelExpert: "专家",
+                levelMaster: "大师",
+                startGame: "开始！⚡",
+                leaderboard: "排行榜",
+                inputHintWords: "用单词输入答案并按回车",
+                inputHintNumbers: "用数字输入答案并按回车",
+                correct: "正确",
+                accuracy: "准确率",
+                streak: "最佳连击",
+                level: "难度",
+                resultsTitle: "太棒了！🎉",
+                restart: "再玩一次！🔄",
+                backMenu: "返回菜单",
+                ranks: {
+                    novice: { name: "新手", emoji: "🌱" },
+                    apprentice: { name: "学徒", emoji: "📚" },
+                    calculator: { name: "计算器", emoji: "🧮" },
+                    wizard: { name: "数学魔法师", emoji: "🧙‍♂️" },
+                    einstein: { name: "小爱因斯坦", emoji: "🧠✨" },
+                    legend: { name: "传奇", emoji: "👑" }
                 }
             }
         };
 
         // === GAME DATA ===
-        const words = [
-            "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-            "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
-            "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred"
-        ];
-        
-        const ruWords = [
-            "ноль", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять",
-            "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать", "двадцать",
-            "тридцать", "сорок", "пятьдесят", "шестьдесят", "семьдесят", "восемьдесят", "девяносто", "сто"
-        ];
+        const words = {
+            en: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+                "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred"],
+            ru: ["ноль", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять",
+                "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать", "двадцать",
+                "тридцать", "сорок", "пятьдесят", "шестьдесят", "семьдесят", "восемьдесят", "девяносто", "сто"],
+            es: ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez",
+                "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte",
+                "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa", "cien"],
+            fr: ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix",
+                "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf", "vingt",
+                "trente", "quarante", "cinquante", "soixante", "soixante-dix", "quatre-vingts", "quatre-vingt-dix", "cent"],
+            zh: ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十",
+                "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十",
+                "三十", "四十", "五十", "六十", "七十", "八十", "九十", "一百"]
+        };
 
         const wordMap = {
             "zero":0, "one":1, "two":2, "three":3, "four":4, "five":5, "six":6, "seven":7, "eight":8, "nine":9, "ten":10,
             "eleven":11, "twelve":12, "thirteen":13, "fourteen":14, "fifteen":15, "sixteen":16, "seventeen":17, "eighteen":18, "nineteen":19, "twenty":20,
             "thirty":30, "forty":40, "fifty":50, "sixty":60, "seventy":70, "eighty":80, "ninety":90, "hundred":100,
             "plus": "+", "minus": "-", "times": "*", "multiplied by": "*", "divided by": "/",
-            "плюс": "+", "минус": "-", "умножить на": "*", "разделить на": "/"
-        };
-
-        const ruWordMap = {
-            "ноль":0, "один":1, "два":2, "три":3, "четыре":4, "пять":5, "шесть":6, "семь":7, "восемь":8, "девять":9, "десять":10,
-            "одиннадцать":11, "двенадцать":12, "тринадцать":13, "четырнадцать":14, "пятнадцать":15, "шестнадцать":16, "семнадцать":17, "восемнадцать":18, "девятнадцать":19, "двадцать":20,
-            "тридцать":30, "сорок":40, "пятьдесят":50, "шестьдесят":60, "семьдесят":70, "восемьдесят":80, "девяносто":90, "сто":100
+            "плюс": "+", "минус": "-", "умножить на": "*", "разделить на": "/",
+            "más": "+", "menos": "-", "por": "*", "dividido entre": "/",
+            "plus": "+", "moins": "-", "fois": "*", "divisé par": "/",
+            "加": "+", "减": "-", "乘": "*", "除以": "/"
         };
 
         // === STATE ===
         let currentLang = 'en';
+        let soundEnabled = true;
+        let audioContext = null;
         let state = {
             level: 'easy',
             score: 0,
@@ -623,10 +933,144 @@
             currentAnswerWord: ""
         };
 
+        // === STATS & PROGRESS ===
+        let playerStats = {
+            totalGames: 0,
+            bestScore: 0,
+            totalCorrect: 0,
+            achievements: [],
+            leaderboard: []
+        };
+
+        // Load stats from localStorage
+        function loadStats() {
+            const saved = localStorage.getItem('mathMasterStats');
+            if (saved) {
+                playerStats = JSON.parse(saved);
+            }
+            updateStatsDisplay();
+        }
+
+        function saveStats() {
+            localStorage.setItem('mathMasterStats', JSON.stringify(playerStats));
+        }
+
+        function updateStatsDisplay() {
+            document.getElementById('total-games').textContent = playerStats.totalGames;
+            document.getElementById('best-score').textContent = playerStats.bestScore;
+            document.getElementById('total-correct').textContent = playerStats.totalCorrect;
+        }
+
+        function unlockAchievement(id) {
+            if (!playerStats.achievements.includes(id)) {
+                playerStats.achievements.push(id);
+                saveStats();
+                playSound('achievement');
+                showAchievementNotification(id);
+            }
+        }
+
+        function showAchievementNotification(id) {
+            const notifications = {
+                'first_game': '🎮 First Game!',
+                'score_10': '🔟 10 Correct!',
+                'score_25': '🎯 25 Correct!',
+                'score_50': '🏆 50 Correct!',
+                'streak_5': '🔥 Streak x5!',
+                'streak_10': '⚡ Streak x10!'
+            };
+            
+            const notif = document.createElement('div');
+            notif.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                color: white;
+                padding: 15px 30px;
+                border-radius: 50px;
+                font-weight: bold;
+                font-size: 1.2rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                z-index: 1000;
+                animation: slideDown 0.5s ease-out;
+            `;
+            notif.textContent = '🏆 ' + notifications[id];
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        // === AUDIO SYSTEM ===
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            initAudio();
+
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            switch(type) {
+                case 'correct':
+                    oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                    oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+                    oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.3);
+                    break;
+                case 'wrong':
+                    oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+                    oscillator.frequency.setValueAtTime(150, audioContext.currentTime + 0.1);
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.2);
+                    break;
+                case 'achievement':
+                    oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                    oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.15);
+                    oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.3);
+                    oscillator.frequency.setValueAtTime(1046.50, audioContext.currentTime + 0.45);
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.6);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.6);
+                    break;
+                case 'gameover':
+                    oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                    oscillator.frequency.setValueAtTime(440, audioContext.currentTime + 0.2);
+                    oscillator.frequency.setValueAtTime(392, audioContext.currentTime + 0.4);
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.6);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.6);
+                    break;
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-btn').textContent = soundEnabled ? '🔊 ON' : '🔇 OFF';
+            if (soundEnabled) initAudio();
+        }
+
         // === LANGUAGE FUNCTIONS ===
         function toggleLanguage() {
-            currentLang = currentLang === 'en' ? 'ru' : 'en';
-            document.getElementById('lang-btn').innerHTML = currentLang === 'en' ? '🇬🇧 EN' : '🇷🇺 RU';
+            const langs = ['en', 'ru', 'es', 'fr', 'zh'];
+            const flags = {'en': '🇬', 'ru': '🇺', 'es': '🇪', 'fr': '🇷', 'zh': '🇨'};
+            const currentIndex = langs.indexOf(currentLang);
+            currentLang = langs[(currentIndex + 1) % langs.length];
+            document.getElementById('lang-btn').innerHTML = flags[currentLang] + ' ' + currentLang.toUpperCase();
             updateUIText();
         }
 
@@ -647,7 +1091,6 @@
         function updateUIText() {
             const tl = translations[currentLang];
             
-            // Instructions Screen
             document.getElementById('title-instructions').textContent = tl.title;
             document.getElementById('subtitle-instructions').textContent = tl.subtitle;
             document.getElementById('rules-title').textContent = tl.rulesTitle;
@@ -656,19 +1099,22 @@
             document.getElementById('rule-3').innerHTML = tl.rule3;
             document.getElementById('rule-4').innerHTML = tl.rule4;
             document.getElementById('rule-5').innerHTML = tl.rule5;
+            document.getElementById('rule-6').innerHTML = tl.rule6;
+            document.getElementById('rule-7').innerHTML = tl.rule7;
+            document.getElementById('rule-8').innerHTML = tl.rule8;
             document.getElementById('start-text').textContent = tl.startBtn;
             
-            // Menu Screen
             document.getElementById('title-menu').textContent = tl.chooseLevel;
             document.getElementById('level-easy').textContent = tl.levelEasy;
             document.getElementById('level-medium').textContent = tl.levelMedium;
             document.getElementById('level-hard').textContent = tl.levelHard;
+            document.getElementById('level-expert').textContent = tl.levelExpert;
+            document.getElementById('level-master').textContent = tl.levelMaster;
             document.getElementById('start-game-text').textContent = tl.startGame;
+            document.getElementById('leaderboard-text').textContent = tl.leaderboard;
             
-            // Game Screen hints
             updateInputHint();
             
-            // Results Screen
             document.getElementById('title-results').textContent = tl.resultsTitle;
             document.getElementById('label-correct').textContent = tl.correct;
             document.getElementById('label-accuracy').textContent = tl.accuracy;
@@ -679,7 +1125,7 @@
 
         function updateInputHint() {
             const hintEl = document.getElementById('input-hint');
-            if (state.level === 'easy' || state.level === 'hard') {
+            if (state.level === 'easy' || state.level === 'hard' || state.level === 'expert' || state.level === 'master') {
                 hintEl.textContent = t('inputHintWords');
             } else {
                 hintEl.textContent = t('inputHintNumbers');
@@ -695,6 +1141,28 @@
         function goToMenu() { 
             updateInputHint();
             showScreen('screen-menu'); 
+        }
+
+        function showLeaderboard() {
+            const list = document.getElementById('leaderboard-list');
+            list.innerHTML = '<h3>🏆 Top Scores</h3>';
+            
+            if (playerStats.leaderboard.length === 0) {
+                list.innerHTML += '<p style="text-align:center; color:#636e72;">No games played yet!</p>';
+            } else {
+                playerStats.leaderboard.sort((a, b) => b.score - a.score).slice(0, 10).forEach((entry, i) => {
+                    const medals = ['🥇', '🥈', ''];
+                    const medal = i < 3 ? medals[i] : `#${i+1}`;
+                    list.innerHTML += `
+                        <div class="leaderboard-item">
+                            <span>${medal} ${entry.level} - ${entry.date}</span>
+                            <span>${entry.score} pts</span>
+                        </div>
+                    `;
+                });
+            }
+            
+            showScreen('screen-leaderboard');
         }
         
         function setLevel(lvl) {
@@ -714,6 +1182,7 @@
             
             document.getElementById('score').textContent = '0';
             document.getElementById('timer').textContent = '60s';
+            document.getElementById('streak').textContent = '0';
             
             showScreen('screen-game');
             generateProblem();
@@ -735,7 +1204,6 @@
             
             let n1, n2, op, symbol, wordOp;
             
-            // Generate numbers based on difficulty
             if (state.level === 'easy') {
                 n1 = rand(1, 20); n2 = rand(1, 20);
                 op = Math.random() > 0.5 ? '+' : '-';
@@ -749,34 +1217,49 @@
                     n1 = rand(2, 12); n2 = rand(2, 12);
                     op = '*';
                 }
-            } else {
+            } else if (state.level === 'hard') {
                 n1 = rand(20, 100); n2 = rand(20, 100);
                 op = Math.random() > 0.5 ? '+' : '-';
                 if (op === '-' && n1 < n2) [n1, n2] = [n2, n1];
+            } else if (state.level === 'expert') {
+                const ops = ['+', '-', '*'];
+                op = ops[Math.floor(Math.random() * ops.length)];
+                if (op === '*') {
+                    n1 = rand(5, 15); n2 = rand(5, 15);
+                } else {
+                    n1 = rand(50, 200); n2 = rand(50, 200);
+                    if (op === '-' && n1 < n2) [n1, n2] = [n2, n1];
+                }
+            } else { // Master
+                const ops = ['+', '-', '*', '/'];
+                op = ops[Math.floor(Math.random() * ops.length)];
+                if (op === '/') {
+                    n2 = rand(2, 15);
+                    state.currentAnswerVal = rand(2, 15);
+                    n1 = n2 * state.currentAnswerVal;
+                } else if (op === '*') {
+                    n1 = rand(10, 25); n2 = rand(10, 25);
+                } else {
+                    n1 = rand(100, 500); n2 = rand(100, 500);
+                    if (op === '-' && n1 < n2) [n1, n2] = [n2, n1];
+                }
             }
 
-            // Calculate answer
             let resultNum;
             if (op === '+') resultNum = n1 + n2;
             if (op === '-') resultNum = n1 - n2;
             if (op === '*') resultNum = n1 * n2;
+            if (op === '/') resultNum = n1 / n2;
 
             state.currentAnswerVal = resultNum;
             state.currentAnswerWord = numToWords(resultNum, currentLang);
 
-            // Format display based on level and language
             const displayEl = document.getElementById('problem');
             
             if (state.level === 'easy') {
-                // Numbers → Word answer
                 symbol = op === '*' ? '×' : op === '/' ? '÷' : op;
                 displayEl.textContent = `${n1} ${symbol} ${n2}`;
-            } else if (state.level === 'medium') {
-                // Words → Number answer
-                wordOp = getWordOp(op, currentLang);
-                displayEl.textContent = `${numToWords(n1, currentLang)} ${wordOp} ${numToWords(n2, currentLang)}`;
             } else {
-                // Words → Word answer
                 wordOp = getWordOp(op, currentLang);
                 displayEl.textContent = `${numToWords(n1, currentLang)} ${wordOp} ${numToWords(n2, currentLang)}`;
             }
@@ -785,10 +1268,14 @@
         }
 
         function getWordOp(op, lang) {
-            if (lang === 'ru') {
-                return op === '+' ? 'плюс' : op === '-' ? 'минус' : op === '*' ? 'умножить на' : 'разделить на';
-            }
-            return op === '+' ? 'plus' : op === '-' ? 'minus' : op === '*' ? 'times' : 'divided by';
+            const ops = {
+                en: { '+': 'plus', '-': 'minus', '*': 'times', '/': 'divided by' },
+                ru: { '+': 'плюс', '-': 'минус', '*': 'умножить на', '/': 'разделить на' },
+                es: { '+': 'más', '-': 'menos', '*': 'por', '/': 'dividido entre' },
+                fr: { '+': 'plus', '-': 'moins', '*': 'fois', '/': 'divisé par' },
+                zh: { '+': '加', '-': '减', '*': '乘', '/': '除以' }
+            };
+            return ops[lang]?.[op] || op;
         }
 
         function checkAnswer() {
@@ -800,14 +1287,11 @@
             state.total++;
             let isCorrect = false;
 
-            // Check answer based on expected format
-            if (state.level === 'easy' || state.level === 'hard') {
-                // Expecting words
+            if (state.level === 'easy' || state.level === 'hard' || state.level === 'expert' || state.level === 'master') {
                 let userNum = wordsToNum(userVal, currentLang);
                 if (userNum === state.currentAnswerVal) isCorrect = true;
                 if (userVal === state.currentAnswerWord.toLowerCase()) isCorrect = true;
             } else {
-                // Expecting numbers
                 if (parseInt(userVal) === state.currentAnswerVal) isCorrect = true;
             }
 
@@ -817,16 +1301,28 @@
                 if (state.streak > state.maxStreak) state.maxStreak = state.streak;
                 
                 document.getElementById('score').textContent = state.score;
+                document.getElementById('streak').textContent = state.streak;
                 
-                // Visual feedback
                 document.querySelector('.container').classList.add('correct-flash');
                 setTimeout(() => document.querySelector('.container').classList.remove('correct-flash'), 400);
                 
+                playSound('correct');
                 triggerWOW();
+                
+                // Check achievements
+                if (playerStats.totalGames === 0) unlockAchievement('first_game');
+                if (state.score >= 10) unlockAchievement('score_10');
+                if (state.score >= 25) unlockAchievement('score_25');
+                if (state.score >= 50) unlockAchievement('score_50');
+                if (state.streak >= 5) unlockAchievement('streak_5');
+                if (state.streak >= 10) unlockAchievement('streak_10');
+                
                 generateProblem();
             } else {
                 state.streak = 0;
+                document.getElementById('streak').textContent = '0';
                 input.classList.add('shake');
+                playSound('wrong');
                 setTimeout(() => {
                     input.classList.remove('shake');
                     input.value = '';
@@ -837,6 +1333,27 @@
 
         function endGame() {
             clearInterval(state.timerId);
+            playSound('gameover');
+            
+            // Update stats
+            playerStats.totalGames++;
+            playerStats.totalCorrect += state.score;
+            if (state.score > playerStats.bestScore) {
+                playerStats.bestScore = state.score;
+            }
+            
+            // Add to leaderboard
+            const date = new Date().toLocaleDateString();
+            playerStats.leaderboard.push({
+                score: state.score,
+                level: state.level,
+                date: date,
+                timestamp: Date.now()
+            });
+            
+            saveStats();
+            updateStatsDisplay();
+            
             showScreen('screen-results');
             
             const accuracy = state.total === 0 ? 0 : Math.round((state.score / state.total) * 100);
@@ -845,13 +1362,25 @@
             document.getElementById('final-streak').textContent = state.maxStreak;
             document.getElementById('final-level').textContent = t(`level${state.level.charAt(0).toUpperCase() + state.level.slice(1)}`);
 
+            // Update achievements display
+            const achievements = document.querySelectorAll('.achievement');
+            achievements.forEach(ach => ach.classList.remove('unlocked'));
+            
+            if (playerStats.achievements.includes('first_game')) achievements[0].classList.add('unlocked');
+            if (playerStats.achievements.includes('score_10')) achievements[1].classList.add('unlocked');
+            if (playerStats.achievements.includes('score_25')) achievements[2].classList.add('unlocked');
+            if (playerStats.achievements.includes('score_50')) achievements[3].classList.add('unlocked');
+            if (playerStats.achievements.includes('streak_5')) achievements[4].classList.add('unlocked');
+            if (playerStats.achievements.includes('streak_10')) achievements[5].classList.add('unlocked');
+
             // Determine rank
             let rank;
             if (state.score <= 5) rank = 'novice';
             else if (state.score <= 15) rank = 'apprentice';
             else if (state.score <= 25) rank = 'calculator';
             else if (state.score <= 40) rank = 'wizard';
-            else rank = 'einstein';
+            else if (state.score <= 60) rank = 'einstein';
+            else rank = 'legend';
 
             const rankData = t(`ranks.${rank}`);
             document.getElementById('rank-name').textContent = rankData.name;
@@ -868,27 +1397,48 @@
         }
 
         function numToWords(num, lang) {
-            const wordList = lang === 'ru' ? ruWords : words;
+            const wordList = words[lang] || words['en'];
+            const isChinese = lang === 'zh';
             
+            if (num < 0) return (isChinese ? '负' : 'negative ') + numToWords(Math.abs(num), lang);
             if (num < 20) return wordList[num] || num.toString();
             if (num < 100) {
                 let tens = Math.floor(num / 10);
                 let ones = num % 10;
                 let tensWord = wordList[tens + 18];
-                return ones > 0 ? `${tensWord}-${wordList[ones]}` : tensWord;
+                return ones > 0 ? `${tensWord}${isChinese ? '' : '-'}${wordList[ones]}` : tensWord;
             }
             if (num < 1000) {
                 let hundreds = Math.floor(num / 100);
                 let rest = num % 100;
-                return rest > 0 ? `${wordList[hundreds]} ${t('rule-highlight').includes('WORDS') ? 'hundred' : 'сто'} ${numToWords(rest, lang)}` : `${wordList[hundreds]} ${lang === 'ru' ? 'сто' : 'hundred'}`;
+                return rest > 0 ? `${wordList[hundreds]} ${isChinese ? '' : 'hundred'} ${numToWords(rest, lang)}` : `${wordList[hundreds]} ${isChinese ? '' : 'hundred'}`;
             }
             return num.toString();
         }
 
         function wordsToNum(str, lang) {
-            str = str.toLowerCase().replace(/[^a-zа-яё\s-]/gi, '');
-            const map = lang === 'ru' ? ruWordMap : wordMap;
+            str = str.toLowerCase().replace(/[^a-zа-яё\u4e00-\u9fff\s-]/gi, '');
             
+            // Chinese number parsing
+            if (lang === 'zh') {
+                const chineseNums = {'零':0, '一':1, '二':2, '两':2, '三':3, '四':4, '五':5, '六':6, '七':7, '八':8, '九':9, '十':10, '百':100};
+                let result = 0;
+                let temp = 0;
+                for (let char of str) {
+                    if (chineseNums[char] && chineseNums[char] < 10) {
+                        temp = chineseNums[char];
+                    } else if (char === '十') {
+                        result += temp === 0 ? 10 : temp * 10;
+                        temp = 0;
+                    } else if (char === '百') {
+                        result += temp * 100;
+                        temp = 0;
+                    }
+                }
+                return result + temp;
+            }
+            
+            const map = wordMap;
             let parts = str.split(/[\s-]+/).filter(p => p);
             let total = 0;
             let current = 0;
@@ -937,6 +1487,7 @@
         });
 
         // Initialize
+        loadStats();
         updateUIText();
     </script>
 </body>
