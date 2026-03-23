@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧮 Math Master Kids</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --card-bg: #ffffff;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --success: #00b894;
+            --error: #d63031;
+            --warning: #fdcb6e;
+            --shadow: 0 10px 40px rgba(0,0,0,0.15);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Comic Sans MS', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--gradient-1);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating background elements */
+        .bg-float {
+            position: fixed;
+            font-size: 3rem;
+            opacity: 0.15;
+            animation: floatBg 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes floatBg {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 520px;
+            padding: 2rem 1.5rem;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient-2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+            transition: transform 0.2s;
+            z-index: 20;
+        }
+        .lang-toggle:hover { transform: scale(1.05); }
+        .lang-toggle:active { transform: scale(0.98); }
+
+        /* Header */
+        .game-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titlePop 0.5s ease-out;
+        }
+        @keyframes titlePop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        /* Hero Section */
+        .hero-emoji {
+            font-size: 5rem;
+            margin: 10px 0;
+            animation: bounce 2s ease infinite;
+            display: inline-block;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Instructions Box */
+        .instructions {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8eeff 100%);
+            border: 3px dashed #a29bfe;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .instructions ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .instructions li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .instructions li::before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            top: 8px;
+        }
+
+        .instructions .rule-highlight {
+            background: var(--warning);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        /* Buttons */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px 20px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        .btn:hover::after { left: 100%; }
+
+        .btn-primary {
+            background: var(--gradient-2);
+            color: white;
+            box-shadow: 0 6px 0 #c23a52;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #c23a52;
+        }
+        .btn-primary:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #c23a52;
+        }
+
+        .btn-difficulty {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+            box-shadow: 0 6px 0 #4834d4;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+        .btn-difficulty:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #4834d4;
+        }
+        .btn-difficulty:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #4834d4;
+        }
+
+        .btn-difficulty.selected {
+            background: var(--gradient-3);
+            box-shadow: 0 6px 0 #00cec9;
+            border: 3px solid white;
+            transform: scale(1.03);
+        }
+
+        /* Game Screen */
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            box-shadow: 0 4px 15px rgba(253, 203, 110, 0.5);
+        }
+
+        .problem-display {
+            font-size: 3rem;
+            font-weight: 900;
+            margin: 25px 0;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8eeff 100%);
+            border-radius: 20px;
+            padding: 20px;
+            color: var(--text-dark);
+            border: 4px solid #a29bfe;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(108, 92, 231, 0); }
+        }
+
+        .input-area { margin: 20px 0; }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 20px;
+            font-size: 2rem;
+            text-align: center;
+            border: 4px solid #dfe6e9;
+            border-radius: 20px;
+            outline: none;
+            transition: all 0.3s;
+            font-weight: bold;
+            background: #f8f9fa;
+        }
+        input[type="text"]:focus {
+            border-color: #6c5ce7;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.2);
+            transform: scale(1.02);
+        }
+
+        .input-hint {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Results Screen */
+        .rank-badge {
+            font-size: 6rem;
+            margin: 10px 0;
+            display: block;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+        }
+        @keyframes popIn {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .rank-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8eeff 100%);
+            padding: 20px 15px;
+            border-radius: 18px;
+            border: 3px solid #a29bfe;
+            transition: transform 0.2s;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--text-dark);
+        }
+        .stat-value.green { color: var(--success); }
+        .stat-value.orange { color: var(--warning); }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        .shake { animation: shake 0.5s; border-color: var(--error) !important; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-15px); }
+            75% { transform: translateX(15px); }
+        }
+
+        .correct-flash {
+            animation: correctFlash 0.4s ease-out;
+        }
+        @keyframes correctFlash {
+            0% { background: white; }
+            50% { background: #00b894; }
+            100% { background: white; }
+        }
+
+        /* Confetti/WOW Effects */
+        .wow-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Utility */
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .game-title { font-size: 2rem; }
+            .hero-emoji { font-size: 4rem; }
+            .problem-display { font-size: 2.3rem; }
+            input[type="text"] { font-size: 1.6rem; padding: 15px; }
+            .btn { font-size: 1.1rem; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Elements -->
+    <div class="bg-float" style="left: 10%; animation-delay: 0s;">🔢</div>
+    <div class="bg-float" style="left: 30%; animation-delay: 3s;">➕</div>
+    <div class="bg-float" style="left: 50%; animation-delay: 6s;">✖️</div>
+    <div class="bg-float" style="left: 70%; animation-delay: 9s;">🎯</div>
+    <div class="bg-float" style="left: 90%; animation-delay: 12s;">⭐</div>
+
+    <!-- WOW Effects Container -->
+    <div class="wow-container" id="wow-container"></div>
+
+    <div class="container">
+        <!-- Language Toggle -->
+        <button class="lang-toggle" id="lang-btn" onclick="toggleLanguage()">🇬🇧 EN</button>
+
+        <!-- 1. INSTRUCTIONS SCREEN -->
+        <div id="screen-instructions" class="fade-in">
+            <h1 class="game-title" id="title-instructions">Math Master Kids</h1>
+            <div class="hero-emoji">🚀</div>
+            <p class="subtitle" id="subtitle-instructions">Learn math while having FUN!</p>
+            
+            <div class="instructions">
+                <h3><span id="icon-rules">📋</span> <span id="rules-title">How to Play</span></h3>
+                <ul id="rules-list">
+                    <li><span id="rule-1"><strong>Easy:</strong> See numbers → Type answer in <span class="rule-highlight">WORDS</span> (e.g., "5+2" = "seven")</span></li>
+                    <li><span id="rule-2"><strong>Medium:</strong> See words → Type answer in <span class="rule-highlight">NUMBERS</span> (e.g., "five+two" = "7")</span></li>
+                    <li><span id="rule-3"><strong>Hard:</strong> See words → Type answer in <span class="rule-highlight">WORDS</span> (e.g., "five+two" = "seven")</span></li>
+                    <li><span id="rule-4">⏱️ You have <strong>60 seconds</strong> to solve as many as you can!</span></li>
+                    <li><span id="rule-5">🎁 Get streaks for bonus points!</span></li>
+                </ul>
+            </div>
+
+            <button class="btn btn-primary" id="btn-start-instructions" onclick="goToMenu()">
+                <span id="start-text">Let's Play! 🎮</span>
+            </button>
+        </div>
+
+        <!-- 2. MENU SCREEN -->
+        <div id="screen-menu" class="hidden fade-in">
+            <h1 class="game-title" id="title-menu">Choose Level</h1>
+            <div class="hero-emoji">🎲</div>
+            
+            <button class="btn btn-difficulty selected" id="btn-easy" onclick="setLevel('easy')">
+                🌟 <span id="level-easy">Easy</span>
+            </button>
+            <button class="btn btn-difficulty" id="btn-medium" onclick="setLevel('medium')">
+                🔥 <span id="level-medium">Medium</span>
+            </button>
+            <button class="btn btn-difficulty" id="btn-hard" onclick="setLevel('hard')">
+                💎 <span id="level-hard">Hard</span>
+            </button>
+
+            <br>
+            <button class="btn btn-primary" id="btn-start-game" onclick="startGame()">
+                <span id="start-game-text">Start Quiz! ⚡</span>
+            </button>
+        </div>
+
+        <!-- 3. GAME SCREEN -->
+        <div id="screen-game" class="hidden fade-in">
+            <div class="game-header">
+                <span>⏱️ <span id="timer">60s</span></span>
+                <span>⭐ <span id="score">0</span></span>
+            </div>
+            
+            <div class="problem-display" id="problem">5 + 5</div>
+            
+            <div class="input-area">
+                <input type="text" id="answer-input" placeholder="?" autocomplete="off" maxlength="20">
+                <div class="input-hint" id="input-hint">Type answer & press Enter</div>
+            </div>
+        </div>
+
+        <!-- 4. RESULTS SCREEN -->
+        <div id="screen-results" class="hidden fade-in">
+            <h1 class="game-title" id="title-results">Amazing Job! 🎉</h1>
+            
+            <span class="rank-badge" id="rank-emoji">🏆</span>
+            <div class="rank-title" id="rank-name">Math Wizard</div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value green" id="final-score">0</div>
+                    <div class="stat-label" id="label-correct">Correct</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value orange" id="final-accuracy">0%</div>
+                    <div class="stat-label" id="label-accuracy">Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="final-streak">0</div>
+                    <div class="stat-label" id="label-streak">Best Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="final-level">Easy</div>
+                    <div class="stat-label" id="label-level">Level</div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="btn-restart" onclick="resetGame()">
+                <span id="restart-text">Play Again! 🔄</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // === TRANSLATIONS ===
+        const translations = {
+            en: {
+                title: "Math Master Kids",
+                subtitle: "Learn math while having FUN!",
+                rulesTitle: "How to Play",
+                rule1: '<strong>Easy:</strong> See numbers → Type answer in <span class="rule-highlight">WORDS</span> (e.g., "5+2" = "seven")',
+                rule2: '<strong>Medium:</strong> See words → Type answer in <span class="rule-highlight">NUMBERS</span> (e.g., "five+two" = "7")',
+                rule3: '<strong>Hard:</strong> See words → Type answer in <span class="rule-highlight">WORDS</span> (e.g., "five+two" = "seven")',
+                rule4: '⏱️ You have <strong>60 seconds</strong> to solve as many as you can!',
+                rule5: '🎁 Get streaks for bonus points!',
+                startBtn: "Let's Play! 🎮",
+                chooseLevel: "Choose Level",
+                levelEasy: "Easy",
+                levelMedium: "Medium", 
+                levelHard: "Hard",
+                startGame: "Start Quiz! ⚡",
+                inputHintWords: "Type answer in WORDS & press Enter",
+                inputHintNumbers: "Type answer in NUMBERS & press Enter",
+                correct: "Correct",
+                accuracy: "Accuracy",
+                streak: "Best Streak",
+                level: "Level",
+                resultsTitle: "Amazing Job! 🎉",
+                restart: "Play Again! 🔄",
+                ranks: {
+                    novice: { name: "Math Novice", emoji: "🌱" },
+                    apprentice: { name: "Math Apprentice", emoji: "📚" },
+                    calculator: { name: "Human Calculator", emoji: "🧮" },
+                    wizard: { name: "Math Wizard", emoji: "🧙‍♂️" },
+                    einstein: { name: "Little Einstein", emoji: "🧠✨" }
+                }
+            },
+            ru: {
+                title: "Математика для Детей",
+                subtitle: "Учи математику с удовольствием!",
+                rulesTitle: "Как играть",
+                rule1: '<strong>Лёгкий:</strong> Видишь цифры → Пиши ответ <span class="rule-highlight">СЛОВАМИ</span> (напр., "5+2" = "seven")',
+                rule2: '<strong>Средний:</strong> Видишь слова → Пиши ответ <span class="rule-highlight">ЦИФРАМИ</span> (напр., "five+two" = "7")',
+                rule3: '<strong>Сложный:</strong> Видишь слова → Пиши ответ <span class="rule-highlight">СЛОВАМИ</span> (напр., "five+two" = "seven")',
+                rule4: '⏱️ У тебя есть <strong>60 секунд</strong>, чтобы решить как можно больше!',
+                rule5: '🎁 Собирай серии правильных ответов для бонусов!',
+                startBtn: "Начать игру! 🎮",
+                chooseLevel: "Выбери уровень",
+                levelEasy: "Лёгкий",
+                levelMedium: "Средний",
+                levelHard: "Сложный",
+                startGame: "Старт! ⚡",
+                inputHintWords: "Пиши ответ СЛОВАМИ и нажми Enter",
+                inputHintNumbers: "Пиши ответ ЦИФРАМИ и нажми Enter",
+                correct: "Правильно",
+                accuracy: "Точность",
+                streak: "Лучшая серия",
+                level: "Уровень",
+                resultsTitle: "Молодец! 🎉",
+                restart: "Играть снова! 🔄",
+                ranks: {
+                    novice: { name: "Новичок", emoji: "🌱" },
+                    apprentice: { name: "Ученик", emoji: "📚" },
+                    calculator: { name: "Калькулятор", emoji: "🧮" },
+                    wizard: { name: "Матемаг", emoji: "🧙‍♂️" },
+                    einstein: { name: "Юный Эйнштейн", emoji: "🧠✨" }
+                }
+            }
+        };
+
+        // === GAME DATA ===
+        const words = [
+            "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+            "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+            "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred"
+        ];
+        
+        const ruWords = [
+            "ноль", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять",
+            "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать", "двадцать",
+            "тридцать", "сорок", "пятьдесят", "шестьдесят", "семьдесят", "восемьдесят", "девяносто", "сто"
+        ];
+
+        const wordMap = {
+            "zero":0, "one":1, "two":2, "three":3, "four":4, "five":5, "six":6, "seven":7, "eight":8, "nine":9, "ten":10,
+            "eleven":11, "twelve":12, "thirteen":13, "fourteen":14, "fifteen":15, "sixteen":16, "seventeen":17, "eighteen":18, "nineteen":19, "twenty":20,
+            "thirty":30, "forty":40, "fifty":50, "sixty":60, "seventy":70, "eighty":80, "ninety":90, "hundred":100,
+            "plus": "+", "minus": "-", "times": "*", "multiplied by": "*", "divided by": "/",
+            "плюс": "+", "минус": "-", "умножить на": "*", "разделить на": "/"
+        };
+
+        const ruWordMap = {
+            "ноль":0, "один":1, "два":2, "три":3, "четыре":4, "пять":5, "шесть":6, "семь":7, "восемь":8, "девять":9, "десять":10,
+            "одиннадцать":11, "двенадцать":12, "тринадцать":13, "четырнадцать":14, "пятнадцать":15, "шестнадцать":16, "семнадцать":17, "восемнадцать":18, "девятнадцать":19, "двадцать":20,
+            "тридцать":30, "сорок":40, "пятьдесят":50, "шестьдесят":60, "семьдесят":70, "восемьдесят":80, "девяносто":90, "сто":100
+        };
+
+        // === STATE ===
+        let currentLang = 'en';
+        let state = {
+            level: 'easy',
+            score: 0,
+            total: 0,
+            streak: 0,
+            maxStreak: 0,
+            timeLeft: 60,
+            timerId: null,
+            currentAnswerVal: 0,
+            currentAnswerWord: ""
+        };
+
+        // === LANGUAGE FUNCTIONS ===
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ru' : 'en';
+            document.getElementById('lang-btn').innerHTML = currentLang === 'en' ? '🇬🇧 EN' : '🇷🇺 RU';
+            updateUIText();
+        }
+
+        function t(key, params = {}) {
+            const keys = key.split('.');
+            let result = translations[currentLang];
+            for (const k of keys) {
+                result = result?.[k];
+            }
+            if (typeof result === 'string') {
+                for (const [param, value] of Object.entries(params)) {
+                    result = result.replace(`{${param}}`, value);
+                }
+            }
+            return result || key;
+        }
+
+        function updateUIText() {
+            const tl = translations[currentLang];
+            
+            // Instructions Screen
+            document.getElementById('title-instructions').textContent = tl.title;
+            document.getElementById('subtitle-instructions').textContent = tl.subtitle;
+            document.getElementById('rules-title').textContent = tl.rulesTitle;
+            document.getElementById('rule-1').innerHTML = tl.rule1;
+            document.getElementById('rule-2').innerHTML = tl.rule2;
+            document.getElementById('rule-3').innerHTML = tl.rule3;
+            document.getElementById('rule-4').innerHTML = tl.rule4;
+            document.getElementById('rule-5').innerHTML = tl.rule5;
+            document.getElementById('start-text').textContent = tl.startBtn;
+            
+            // Menu Screen
+            document.getElementById('title-menu').textContent = tl.chooseLevel;
+            document.getElementById('level-easy').textContent = tl.levelEasy;
+            document.getElementById('level-medium').textContent = tl.levelMedium;
+            document.getElementById('level-hard').textContent = tl.levelHard;
+            document.getElementById('start-game-text').textContent = tl.startGame;
+            
+            // Game Screen hints
+            updateInputHint();
+            
+            // Results Screen
+            document.getElementById('title-results').textContent = tl.resultsTitle;
+            document.getElementById('label-correct').textContent = tl.correct;
+            document.getElementById('label-accuracy').textContent = tl.accuracy;
+            document.getElementById('label-streak').textContent = tl.streak;
+            document.getElementById('label-level').textContent = tl.level;
+            document.getElementById('restart-text').textContent = tl.restart;
+        }
+
+        function updateInputHint() {
+            const hintEl = document.getElementById('input-hint');
+            if (state.level === 'easy' || state.level === 'hard') {
+                hintEl.textContent = t('inputHintWords');
+            } else {
+                hintEl.textContent = t('inputHintNumbers');
+            }
+        }
+
+        // === NAVIGATION ===
+        function showScreen(id) {
+            document.querySelectorAll('.container > div').forEach(div => div.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function goToMenu() { 
+            updateInputHint();
+            showScreen('screen-menu'); 
+        }
+        
+        function setLevel(lvl) {
+            state.level = lvl;
+            document.querySelectorAll('#screen-menu .btn-difficulty').forEach(b => b.classList.remove('selected'));
+            document.getElementById(`btn-${lvl}`).classList.add('selected');
+            updateInputHint();
+        }
+
+        // === GAME LOGIC ===
+        function startGame() {
+            state.score = 0;
+            state.total = 0;
+            state.streak = 0;
+            state.maxStreak = 0;
+            state.timeLeft = 60;
+            
+            document.getElementById('score').textContent = '0';
+            document.getElementById('timer').textContent = '60s';
+            
+            showScreen('screen-game');
+            generateProblem();
+            
+            setTimeout(() => document.getElementById('answer-input').focus(), 100);
+
+            if (state.timerId) clearInterval(state.timerId);
+            state.timerId = setInterval(() => {
+                state.timeLeft--;
+                document.getElementById('timer').textContent = `${state.timeLeft}s`;
+                if (state.timeLeft <= 0) endGame();
+            }, 1000);
+        }
+
+        function generateProblem() {
+            const input = document.getElementById('answer-input');
+            input.value = '';
+            input.className = '';
+            
+            let n1, n2, op, symbol, wordOp;
+            
+            // Generate numbers based on difficulty
+            if (state.level === 'easy') {
+                n1 = rand(1, 20); n2 = rand(1, 20);
+                op = Math.random() > 0.5 ? '+' : '-';
+                if (op === '-' && n1 < n2) [n1, n2] = [n2, n1];
+            } else if (state.level === 'medium') {
+                if (Math.random() > 0.5) {
+                    n1 = rand(10, 50); n2 = rand(10, 50);
+                    op = Math.random() > 0.5 ? '+' : '-';
+                    if (op === '-' && n1 < n2) [n1, n2] = [n2, n1];
+                } else {
+                    n1 = rand(2, 12); n2 = rand(2, 12);
+                    op = '*';
+                }
+            } else {
+                n1 = rand(20, 100); n2 = rand(20, 100);
+                op = Math.random() > 0.5 ? '+' : '-';
+                if (op === '-' && n1 < n2) [n1, n2] = [n2, n1];
+            }
+
+            // Calculate answer
+            let resultNum;
+            if (op === '+') resultNum = n1 + n2;
+            if (op === '-') resultNum = n1 - n2;
+            if (op === '*') resultNum = n1 * n2;
+
+            state.currentAnswerVal = resultNum;
+            state.currentAnswerWord = numToWords(resultNum, currentLang);
+
+            // Format display based on level and language
+            const displayEl = document.getElementById('problem');
+            
+            if (state.level === 'easy') {
+                // Numbers → Word answer
+                symbol = op === '*' ? '×' : op === '/' ? '÷' : op;
+                displayEl.textContent = `${n1} ${symbol} ${n2}`;
+            } else if (state.level === 'medium') {
+                // Words → Number answer
+                wordOp = getWordOp(op, currentLang);
+                displayEl.textContent = `${numToWords(n1, currentLang)} ${wordOp} ${numToWords(n2, currentLang)}`;
+            } else {
+                // Words → Word answer
+                wordOp = getWordOp(op, currentLang);
+                displayEl.textContent = `${numToWords(n1, currentLang)} ${wordOp} ${numToWords(n2, currentLang)}`;
+            }
+            
+            updateInputHint();
+        }
+
+        function getWordOp(op, lang) {
+            if (lang === 'ru') {
+                return op === '+' ? 'плюс' : op === '-' ? 'минус' : op === '*' ? 'умножить на' : 'разделить на';
+            }
+            return op === '+' ? 'plus' : op === '-' ? 'minus' : op === '*' ? 'times' : 'divided by';
+        }
+
+        function checkAnswer() {
+            const input = document.getElementById('answer-input');
+            let userVal = input.value.trim().toLowerCase();
+            
+            if (!userVal) return;
+
+            state.total++;
+            let isCorrect = false;
+
+            // Check answer based on expected format
+            if (state.level === 'easy' || state.level === 'hard') {
+                // Expecting words
+                let userNum = wordsToNum(userVal, currentLang);
+                if (userNum === state.currentAnswerVal) isCorrect = true;
+                if (userVal === state.currentAnswerWord.toLowerCase()) isCorrect = true;
+            } else {
+                // Expecting numbers
+                if (parseInt(userVal) === state.currentAnswerVal) isCorrect = true;
+            }
+
+            if (isCorrect) {
+                state.score++;
+                state.streak++;
+                if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+                
+                document.getElementById('score').textContent = state.score;
+                
+                // Visual feedback
+                document.querySelector('.container').classList.add('correct-flash');
+                setTimeout(() => document.querySelector('.container').classList.remove('correct-flash'), 400);
+                
+                triggerWOW();
+                generateProblem();
+            } else {
+                state.streak = 0;
+                input.classList.add('shake');
+                setTimeout(() => {
+                    input.classList.remove('shake');
+                    input.value = '';
+                    input.focus();
+                }, 500);
+            }
+        }
+
+        function endGame() {
+            clearInterval(state.timerId);
+            showScreen('screen-results');
+            
+            const accuracy = state.total === 0 ? 0 : Math.round((state.score / state.total) * 100);
+            document.getElementById('final-score').textContent = state.score;
+            document.getElementById('final-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('final-streak').textContent = state.maxStreak;
+            document.getElementById('final-level').textContent = t(`level${state.level.charAt(0).toUpperCase() + state.level.slice(1)}`);
+
+            // Determine rank
+            let rank;
+            if (state.score <= 5) rank = 'novice';
+            else if (state.score <= 15) rank = 'apprentice';
+            else if (state.score <= 25) rank = 'calculator';
+            else if (state.score <= 40) rank = 'wizard';
+            else rank = 'einstein';
+
+            const rankData = t(`ranks.${rank}`);
+            document.getElementById('rank-name').textContent = rankData.name;
+            document.getElementById('rank-emoji').textContent = rankData.emoji;
+        }
+
+        function resetGame() {
+            showScreen('screen-menu');
+        }
+
+        // === UTILITY FUNCTIONS ===
+        function rand(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function numToWords(num, lang) {
+            const wordList = lang === 'ru' ? ruWords : words;
+            
+            if (num < 20) return wordList[num] || num.toString();
+            if (num < 100) {
+                let tens = Math.floor(num / 10);
+                let ones = num % 10;
+                let tensWord = wordList[tens + 18];
+                return ones > 0 ? `${tensWord}-${wordList[ones]}` : tensWord;
+            }
+            if (num < 1000) {
+                let hundreds = Math.floor(num / 100);
+                let rest = num % 100;
+                return rest > 0 ? `${wordList[hundreds]} ${t('rule-highlight').includes('WORDS') ? 'hundred' : 'сто'} ${numToWords(rest, lang)}` : `${wordList[hundreds]} ${lang === 'ru' ? 'сто' : 'hundred'}`;
+            }
+            return num.toString();
+        }
+
+        function wordsToNum(str, lang) {
+            str = str.toLowerCase().replace(/[^a-zа-яё\s-]/gi, '');
+            const map = lang === 'ru' ? ruWordMap : wordMap;
+            
+            let parts = str.split(/[\s-]+/).filter(p => p);
+            let total = 0;
+            let current = 0;
+
+            for (let part of parts) {
+                const val = map[part];
+                if (val === 100) {
+                    current = (current === 0 ? 1 : current) * 100;
+                    total += current;
+                    current = 0;
+                } else if (val >= 20 && val < 100) {
+                    current += val;
+                } else if (map.hasOwnProperty(part)) {
+                    current += val;
+                }
+            }
+            return total + current;
+        }
+
+        // === WOW EFFECTS ===
+        function triggerWOW() {
+            const container = document.getElementById('wow-container');
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#f5576c', '#4facfe', '#00f2fe', '#00b894', '#fdcb6e'];
+            
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = '-20px';
+                p.style.width = Math.random() * 12 + 8 + 'px';
+                p.style.height = p.style.width;
+                p.style.boxShadow = '0 0 10px rgba(255,255,255,0.8)';
+                
+                const duration = Math.random() * 1.5 + 0.8;
+                p.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(p);
+                setTimeout(() => p.remove(), duration * 1000);
+            }
+        }
+
+        // === EVENT LISTENERS ===
+        document.getElementById('answer-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkAnswer();
+        });
+
+        // Initialize
+        updateUIText();
+    </script>
+</body>
+</html>
